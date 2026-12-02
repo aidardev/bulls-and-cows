@@ -4,6 +4,13 @@
     "private": true,
     "version": "0.0.0",
     "type": "module",
+    "lint-staged": {
+        "*.{js,mjs,cjs,ts}": [
+            "eslint --fix",
+            "prettier --write"
+        ],
+        "*.{json,html,css,md}": "prettier --write"
+    },
     "scripts": {
         "dev": "vite",
         "build": "tsc && vite build",
@@ -11,7 +18,8 @@
         "lint": "eslint .",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
-        "test": "vitest run --passWithNoTests"
+        "test": "vitest run --passWithNoTests",
+        "prepare": "husky"
     },
     "devDependencies": {
         "@awmottaz/prettier-plugin-void-html": "^2.3.0",
@@ -21,6 +29,8 @@
         "@vitejs/devtools-vite": "^0.8.3",
         "eslint": "^10.16.0",
         "eslint-config-prettier": "^10.1.9",
+        "husky": "^9.1.7",
+        "lint-staged": "^17.6.3",
         "prettier": "^3.10.1",
         "prettier-plugin-organize-imports": "^4.3.0",
         "typescript": "~6.0.3",
